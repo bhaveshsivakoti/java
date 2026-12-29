@@ -1138,6 +1138,92 @@
             .categories, .products { grid-template-columns: 1fr !important; }
         }
 
+
+        /* Accessible light/dark theme switch */
+        .theme-toggle {
+            width: 42px; height: 42px; margin-left: 16px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,.25); border-radius: 12px;
+            background: rgba(255,255,255,.1); color: #fff;
+            font-size: 17px; cursor: pointer;
+            transition: background .2s ease, transform .2s ease, border-color .2s ease;
+        }
+        .theme-toggle:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+        .theme-toggle:focus-visible { outline: 3px solid #ffad98; outline-offset: 3px; }
+
+        body.dark-theme {
+            color-scheme: dark;
+            --primary: #c4b5fd !important;
+            --accent: #ff896f !important;
+            --light: #262342 !important;
+            --dark: #f4f1ff !important;
+            --gray: #aaa5c5 !important;
+            background: #111020 !important;
+            color: #eeeafd !important;
+        }
+        body.dark-theme header { background: #17152b !important; border-bottom: 1px solid #302b4d !important; }
+        body.dark-theme .search-bar { background: #24213d !important; border-color: #3b365d !important; }
+        body.dark-theme .search-bar input, body.dark-theme .search-bar button { color: #f4f1ff !important; }
+        body.dark-theme .search-bar input::placeholder { color: #aaa5c5 !important; }
+        body.dark-theme .dropdown-content { background: #211e39 !important; border-color: #393456 !important; }
+        body.dark-theme .dropdown-content a { color: #eeeafd !important; }
+        body.dark-theme .dropdown-content a:hover { background: #343052 !important; }
+        body.dark-theme .hero {
+            background-image:
+                linear-gradient(105deg, rgba(9,8,24,.97) 0%, rgba(27,22,59,.88) 52%, rgba(88,43,71,.48) 100%),
+                url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1900&q=90') !important;
+        }
+        body.dark-theme .section-title h2 { color: #f0ecff !important; }
+        body.dark-theme .section-title p { color: #aaa5c5 !important; }
+        body.dark-theme .category-card {
+            background: linear-gradient(145deg,#24213d,#1d1a33) !important;
+            border-color: #393456 !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,.2) !important;
+        }
+        body.dark-theme .category-card:nth-child(2n) {
+            background: linear-gradient(145deg,#302137,#241c32) !important;
+            border-color: #513348 !important;
+        }
+        body.dark-theme .category-card h3 { color: #f0ecff !important; }
+        body.dark-theme .category-card p { color: #aaa5c5 !important; }
+        body.dark-theme .product-card {
+            background: #211e39 !important;
+            border-color: #393456 !important;
+            box-shadow: 0 12px 32px rgba(0,0,0,.24) !important;
+        }
+        body.dark-theme .product-img { background: #292543 !important; }
+        body.dark-theme .product-info h3 { color: #f0ecff !important; }
+        body.dark-theme .product-info .price { color: #ff987f !important; }
+        body.dark-theme .product-info .old-price { color: #aaa5c5 !important; }
+        body.dark-theme .product-info .rating { color: #f6bd55 !important; }
+        body.dark-theme .add-to-cart { background: #51458f !important; color: #fff !important; }
+        body.dark-theme .add-to-cart:hover { background: #ff6b4a !important; }
+        body.dark-theme .deals { background: linear-gradient(135deg,#17152b,#211a35) !important; }
+        body.dark-theme .deal-container { background: #211e39 !important; border: 1px solid #393456 !important; }
+        body.dark-theme .deal-content h3 { color: #fff !important; }
+        body.dark-theme .deal-content p { color: #c2bddb !important; }
+        body.dark-theme .timer-box { background: #302b50 !important; border-color: #494268 !important; }
+        body.dark-theme .testimonial-card {
+            background: #211e39 !important;
+            border-color: #393456 !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,.22) !important;
+        }
+        body.dark-theme .testimonial-card p { color: #c2bddb !important; }
+        body.dark-theme .user-name { color: #f0ecff !important; }
+        body.dark-theme .user-title { color: #aaa5c5 !important; }
+        body.dark-theme .newsletter { background: linear-gradient(120deg,#17152b,#39306e 65%,#733b4b 130%) !important; }
+        body.dark-theme .newsletter-form input { background: #292543 !important; color: #fff !important; border: 1px solid #494268 !important; }
+        body.dark-theme .newsletter-form input::placeholder { color: #aaa5c5 !important; }
+        body.dark-theme footer { background: #0c0b18 !important; }
+        body.dark-theme .footer-col p, body.dark-theme .footer-col ul li a { color: #b8b2d0 !important; }
+        body.dark-theme .footer-bottom { color: #938cac !important; border-color: #302b4d !important; }
+        body.dark-theme .social-links a { background: #262342 !important; }
+        body.dark-theme .theme-toggle { background: #ffdf9e; color: #34264c; border-color: #ffdf9e; }
+        @media (max-width: 768px) {
+            .theme-toggle { margin-left: 8px; width: 38px; height: 38px; }
+            body.dark-theme nav { background: #211e39 !important; }
+        }
+
 </style>
 </head>
 <body>
@@ -1176,6 +1262,7 @@
                 <a href="#"><i class="far fa-user"></i></a>
                 <a href="#"><i class="far fa-heart"></i></a>
                 <a href="#"><i class="fas fa-shopping-cart"></i><span class="cart-count">3</span></a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
                 <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
             </div>
         </div>
@@ -1485,6 +1572,26 @@
     </footer>
 
     <script>
+        // Theme preference and accessible theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('nexusshop-theme');
+        if (savedTheme === 'dark') document.body.classList.add('dark-theme');
+
+        function syncThemeToggle() {
+            const isDark = document.body.classList.contains('dark-theme');
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+            themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+        syncThemeToggle();
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            localStorage.setItem('nexusshop-theme', isDark ? 'dark' : 'light');
+            syncThemeToggle();
+        });
+
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
