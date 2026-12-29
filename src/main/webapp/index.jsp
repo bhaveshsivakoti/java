@@ -1143,12 +1143,12 @@
         .theme-toggle {
             width: 42px; height: 42px; margin-left: 16px;
             display: inline-flex; align-items: center; justify-content: center;
-            border: 1px solid rgba(255,255,255,.25); border-radius: 12px;
-            background: rgba(255,255,255,.1); color: #fff;
+            border: 1px solid #c7d2fe; border-radius: 12px;
+            background: #eef2ff; color: #3730a3;
             font-size: 17px; cursor: pointer;
             transition: background .2s ease, transform .2s ease, border-color .2s ease;
         }
-        .theme-toggle:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+        .theme-toggle:hover { background: #e0e7ff; transform: translateY(-2px); }
         .theme-toggle:focus-visible { outline: 3px solid #ffad98; outline-offset: 3px; }
 
         body.dark-theme {
@@ -1576,7 +1576,8 @@
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = themeToggle.querySelector('i');
         const savedTheme = localStorage.getItem('nexusshop-theme');
-        if (savedTheme === 'dark') document.body.classList.add('dark-theme');
+        // Dark mode is the default on first visit; a saved light preference is respected.
+        if (savedTheme !== 'light') document.body.classList.add('dark-theme');
 
         function syncThemeToggle() {
             const isDark = document.body.classList.contains('dark-theme');
