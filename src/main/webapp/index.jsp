@@ -1224,6 +1224,93 @@
             body.dark-theme nav { background: #211e39 !important; }
         }
 
+
+        /* First-order offer: prominent home-page campaign banner */
+        .first-order-banner {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            max-width: 1400px;
+            margin: 22px auto 0;
+            padding: 28px clamp(22px, 5vw, 64px);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 22px;
+            color: #fff;
+            background: radial-gradient(circle at 78% 15%, rgba(255,255,255,.22), transparent 28%),
+                        linear-gradient(112deg, #241044 0%, #572080 48%, #a52d64 100%);
+            box-shadow: 0 18px 42px rgba(74, 24, 105, .25);
+            animation: offer-arrive .75s cubic-bezier(.2,.8,.2,1) both;
+        }
+        .first-order-banner::after {
+            content: "50%";
+            position: absolute;
+            z-index: -1;
+            right: 23%;
+            top: -48px;
+            color: rgba(255,255,255,.07);
+            font: 800 clamp(130px, 20vw, 260px)/1 'Poppins', sans-serif;
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+        .first-order-copy { max-width: 760px; }
+        .first-order-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 9px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 999px;
+            background: rgba(255,255,255,.12);
+            color: #ffe7a8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .first-order-banner h2 {
+            margin: 0 0 5px;
+            color: #fff;
+            font-size: clamp(30px, 4.5vw, 54px);
+            line-height: 1.12;
+            letter-spacing: -.04em;
+        }
+        .first-order-banner h2 strong { color: #ffe27a; }
+        .first-order-banner p { margin: 8px 0 0; color: rgba(255,255,255,.88); font-size: 15px; }
+        .first-order-cta {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 23px;
+            border: 0;
+            border-radius: 999px;
+            background: #ffe27a;
+            color: #32134c;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(22,8,39,.2);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .first-order-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(22,8,39,.3); }
+        .first-order-cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+        @keyframes offer-arrive {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 700px) {
+            .first-order-banner { margin: 14px 14px 0; padding: 24px 22px; flex-direction: column; align-items: flex-start; gap: 18px; }
+            .first-order-cta { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .first-order-banner { animation: none; }
+            .first-order-cta { transition: none; }
+        }
 </style>
 </head>
 <body>
@@ -1267,6 +1354,16 @@
             </div>
         </div>
     </header>
+
+    <!-- First-order offer banner -->
+    <section class="first-order-banner" aria-labelledby="first-order-title">
+        <div class="first-order-copy">
+            <span class="first-order-eyebrow"><i class="fas fa-sparkles" aria-hidden="true"></i> Welcome offer · New customers</span>
+            <h2 id="first-order-title">Your first order. <strong>Half the price.</strong></h2>
+            <p>Enjoy an exclusive 50% OFF on your first order at NexusShop. Make your first find unforgettable.</p>
+        </div>
+        <a class="first-order-cta" href="#products">Explore the collection <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </section>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -1328,7 +1425,7 @@
             <p>Discover what's popular right now</p>
         </div>
         
-        <div class="products">
+        <div class="products" id="products">
             <div class="product-card">
                 <span class="product-badge">New</span>
                 <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Smartphone" class="product-img">
